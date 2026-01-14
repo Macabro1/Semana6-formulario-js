@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Registro - Validación JS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-user-plus"></i> Formulario de Registro</h1>
+            <p>Completa todos los campos obligatorios. Los campos se validan en tiempo real.</p>
+        </header>
+
+        <main class="main-content">
+            <form id="registroForm" class="formulario">
+                <!-- Campo Nombre -->
+                <div class="campo">
+                    <label for="nombre">
+                        <i class="fas fa-user"></i> Nombre completo *
+                    </label>
+                    <input 
+                        type="text" 
+                        id="nombre" 
+                        name="nombre" 
+                        placeholder="Ingresa tu nombre completo"
+                        autocomplete="name"
+                    >
+                    <div class="indicador">
+                        <i class="fas fa-check-circle icono-valido"></i>
+                        <i class="fas fa-exclamation-circle icono-invalido"></i>
+                    </div>
+                    <div class="mensaje-error">El nombre debe tener al menos 3 caracteres.</div>
+                    <div class="info-campo">
+                        <i class="fas fa-info-circle"></i> Mínimo 3 caracteres
+                    </div>
+                </div>
+
+                <!-- Campo Correo -->
+                <div class="campo">
+                    <label for="correo">
+                        <i class="fas fa-envelope"></i> Correo electrónico *
+                    </label>
+                    <input 
+                        type="email" 
+                        id="correo" 
+                        name="correo" 
+                        placeholder="ejemplo@dominio.com"
+                        autocomplete="email"
+                    >
+                    <div class="indicador">
+                        <i class="fas fa-check-circle icono-valido"></i>
+                        <i class="fas fa-exclamation-circle icono-invalido"></i>
+                    </div>
+                    <div class="mensaje-error">Ingresa un correo electrónico válido.</div>
+                    <div class="info-campo">
+                        <i class="fas fa-info-circle"></i> Formato: usuario@dominio.com
+                    </div>
+                </div>
+
+                <!-- Campo Contraseña -->
+                <div class="campo">
+                    <label for="contrasena">
+                        <i class="fas fa-lock"></i> Contraseña *
+                    </label>
+                    <input 
+                        type="password" 
+                        id="contrasena" 
+                        name="contrasena" 
+                        placeholder="Crea una contraseña segura"
+                        autocomplete="new-password"
+                    >
+                    <div class="indicador">
+                        <i class="fas fa-check-circle icono-valido"></i>
+                        <i class="fas fa-exclamation-circle icono-invalido"></i>
+                    </div>
+                    <div class="mensaje-error">
+                        La contraseña debe tener mínimo 8 caracteres, al menos un número y un carácter especial (!@#$%^&*).
+                    </div>
+                    <div class="info-campo">
+                        <i class="fas fa-info-circle"></i> Mínimo 8 caracteres, 1 número y 1 carácter especial
+                    </div>
+                </div>
+
+                <!-- Campo Confirmar Contraseña -->
+                <div class="campo">
+                    <label for="confirmarContrasena">
+                        <i class="fas fa-lock"></i> Confirmar contraseña *
+                    </label>
+                    <input 
+                        type="password" 
+                        id="confirmarContrasena" 
+                        name="confirmarContrasena" 
+                        placeholder="Repite tu contraseña"
+                        autocomplete="new-password"
+                    >
+                    <div class="indicador">
+                        <i class="fas fa-check-circle icono-valido"></i>
+                        <i class="fas fa-exclamation-circle icono-invalido"></i>
+                    </div>
+                    <div class="mensaje-error">Las contraseñas no coinciden.</div>
+                </div>
+
+                <!-- Campo Edad -->
+                <div class="campo">
+                    <label for="edad">
+                        <i class="fas fa-birthday-cake"></i> Edad *
+                    </label>
+                    <input 
+                        type="number" 
+                        id="edad" 
+                        name="edad" 
+                        placeholder="Ingresa tu edad"
+                        min="1"
+                        max="120"
+                        autocomplete="off"
+                    >
+                    <div class="indicador">
+                        <i class="fas fa-check-circle icono-valido"></i>
+                        <i class="fas fa-exclamation-circle icono-invalido"></i>
+                    </div>
+                    <div class="mensaje-error">Debes tener al menos 18 años para registrarte.</div>
+                    <div class="info-campo">
+                        <i class="fas fa-info-circle"></i> Debes ser mayor o igual a 18 años
+                    </div>
+                </div>
+
+                <!-- Botones -->
+                <div class="botones">
+                    <button type="button" id="btnReiniciar" class="btn btn-reiniciar">
+                        <i class="fas fa-redo"></i> Reiniciar Formulario
+                    </button>
+                    <button type="submit" id="btnEnviar" class="btn btn-enviar" disabled>
+                        <i class="fas fa-paper-plane"></i> Enviar Formulario
+                    </button>
+                </div>
+
+                <!-- Estado de Validación -->
+                <div class="estado-validacion">
+                    <div id="estadoMensaje">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Completa correctamente todos los campos para habilitar el envío.</span>
+                    </div>
+                    <div class="contador-campos">
+                        Campos válidos: <span id="contadorValidos">0</span>/5
+                    </div>
+                </div>
+            </form>
+
+            <!-- Panel de Resumen -->
+            <div class="panel-resumen">
+                <h2><i class="fas fa-clipboard-check"></i> Resumen de Validaciones</h2>
+                <ul id="listaValidaciones">
+                    <li class="no-valida"><i class="fas fa-times"></i> Nombre válido (mínimo 3 caracteres)</li>
+                    <li class="no-valida"><i class="fas fa-times"></i> Correo electrónico válido</li>
+                    <li class="no-valida"><i class="fas fa-times"></i> Contraseña segura</li>
+                    <li class="no-valida"><i class="fas fa-times"></i> Contraseñas coinciden</li>
+                    <li class="no-valida"><i class="fas fa-times"></i> Edad mayor o igual a 18</li>
+                </ul>
+                <div class="requisitos">
+                    <h3><i class="fas fa-requirements"></i> Requisitos del formulario:</h3>
+                    <p>Todos los campos marcados con * son obligatorios.</p>
+                    <p>El botón de envío se habilitará automáticamente cuando todos los campos sean válidos.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Actividad Semana 6 - Formulario con Validación JavaScript</p>
+        </footer>
+    </div>
+
+    <!-- Modal de Éxito -->
+    <div id="modalExito" class="modal">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <h2><i class="fas fa-check-circle"></i> ¡Registro Exitoso!</h2>
+                <button class="modal-cerrar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Todos los campos han sido validados correctamente.</p>
+                <p>El formulario está listo para ser enviado al servidor.</p>
+                <div class="modal-datos" id="modalDatos"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="modalCerrarBtn" class="btn">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
